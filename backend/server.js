@@ -17,6 +17,20 @@ app.use(cors({
 }));
 app.use(express.json());
 
+app.get('/', (req, res) => {
+  res.json({
+    name: 'Restaurant Reservation API',
+    version: '1.0.0',
+    endpoints: {
+      health: '/api/health',
+      auth: '/api/auth',
+      reservations: '/api/reservations',
+      tables: '/api/tables',
+    },
+    frontend: process.env.FRONTEND_URL || 'http://localhost:5173',
+  });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
